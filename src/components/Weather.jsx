@@ -55,7 +55,7 @@ const Weather = () => {
         humidity: data.main.humidity,
         wind: data.wind.speed,
         temp: Math.floor(data.main.temp),
-        location: data.name,
+        location: data.name + (data.sys && data.sys.country ? ", " + data.sys.country : ""),
         icon: icon
       })
     } catch (error) {
@@ -73,7 +73,14 @@ const Weather = () => {
         <div className="popup-message">{popup.message}</div>
       )}
       <div className="search-bar">
-        <input ref={inputRef} type="text" placeholder='search' />
+        <input
+          ref={inputRef} 
+          type="text" 
+          placeholder='Enter City Name' 
+          onKeyDown={e => {
+            if (e.key === 'Enter') search(inputRef.current.value);
+          }}
+        />
         <img src={search_icon} alt="" onClick={() => search(inputRef.current.value)} />
       </div>
       {weatherdata && (
